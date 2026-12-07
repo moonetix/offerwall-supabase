@@ -61,7 +61,7 @@ supabase functions deploy offerwall-link
 
 `supabase/config.toml` turns `verify_jwt` off for `moonetix-postback` only, because Moonetix has no Supabase token. Keep it on for every other function. For local runs, copy `supabase/functions/.env.example` to `supabase/functions/.env`.
 
-Save this postback URL on the Postback page of your Moonetix dashboard:
+Save this postback URL in the Postback section of your offerwall in the Moonetix dashboard:
 
 ```text
 https://YOUR_PROJECT_REF.supabase.co/functions/v1/moonetix-postback?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&hash={hash}
@@ -80,7 +80,7 @@ const { data: wallet } = await supabase.from('wallets').select('coins').single()
 | --- | --- | --- | --- |
 | `MOONETIX_APP_ID` | yes | `offerwall-link` | Offerwalls, your offerwall, Integration |
 | `MOONETIX_LINK_SALT` | yes | `offerwall-link` | Same section: the link hash salt |
-| `MOONETIX_POSTBACK_KEY` | yes | `moonetix-postback` | Postback page: the postback secret key |
+| `MOONETIX_POSTBACK_KEY` | yes | `moonetix-postback` | Your offerwall, Postback: the postback secret key |
 | `MOONETIX_CREDIT_TEST_POSTBACKS` | no, default `false` | `moonetix-postback` | `true` credits dashboard tests (`test_` transaction IDs). Test projects only. |
 
 `SUPABASE_URL` and the service role key are injected by the platform; you do not set them.
@@ -136,7 +136,7 @@ npm ci && npm run test:sql
 The two `index.ts` wrappers are type-checked against `@supabase/server` 1.9.2 but need the Supabase runtime to execute. Before launch, deploy them and use the dashboard:
 
 1. Offerwalls, your offerwall, Integration: **Check a link** and **Test a link** with a real user's UUID. It must match what `offerwall-link` returns.
-2. **Send a test postback** (or use the Postback page). The function log shows `moonetix: test postback (not credited)`.
+2. **Send a test postback** (or use the Postback section). The function log shows `moonetix: test postback (not credited)`.
 3. Reports, Postbacks lists every attempt and the status your function returned.
 
 ## Troubleshooting

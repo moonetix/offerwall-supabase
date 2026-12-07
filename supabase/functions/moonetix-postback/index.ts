@@ -1,6 +1,6 @@
 // Supabase Edge Function: receives Moonetix postbacks (credits and reversals).
 // verify_jwt is off for this function in supabase/config.toml. The HMAC is the access check.
-// Postback URL for your Moonetix dashboard (Postback page):
+// Postback URL for your Moonetix dashboard (your offerwall, Postback):
 // https://<project-ref>.supabase.co/functions/v1/moonetix-postback?tx={transaction_id}&user={user_id}&reward={reward}&status={status}&hash={hash}
 
 import { withSupabase } from 'npm:@supabase/server@1.9.2'
